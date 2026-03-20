@@ -1,0 +1,15 @@
+services:
+  visan-energy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: visan-energy:latest
+    container_name: visan-energy-web
+    ports:
+      - "8080:80"       # сайт будет доступен на http://localhost:8080
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:80/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

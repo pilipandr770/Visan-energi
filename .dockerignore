@@ -1,0 +1,7 @@
+# Не включать в образ
+Dockerfile
+docker-compose.yml
+.dockerignore
+*.md
+.git
+.gitignore
